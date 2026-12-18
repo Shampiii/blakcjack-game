@@ -22,10 +22,25 @@ const crearDeck = () => {
             deck.push(esp + tipo)
         }
     }
-    console.log(deck)
     deck = _.shuffle(deck)
     console.log(deck)
     return deck;
 }
 
 crearDeck()
+
+// Esta funcion me permite tomar una carta
+const pedirCarta = () => {
+
+    if (deck.length === 0) {
+        throw "No hay cartas en la baraja"
+    }
+
+    //tomar carta de la baraja y que la regrese y que deje de existir en la baraja
+    const carta = deck.pop()
+    console.log(carta)
+    console.log(deck)
+    return carta
+}
+
+pedirCarta()
