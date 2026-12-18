@@ -16,7 +16,10 @@ let puntosComputadora = 0;
 const btnPedir = document.querySelector('#btnPedir')
 
 const textoResultado = document.querySelector('#textoResultado')
+
 const divCartasJugador = document.querySelector('#jugador-cartas')
+const divCartasComputadora = document.querySelector('#computadora-cartas')
+
 const puntosHTML = document.querySelectorAll('small');
 
 console.log(btnPedir)
@@ -64,6 +67,29 @@ const valorCarta = (carta) => {
         : valor * 1;
 }
 
+const turnoComputadora = (puntosMinimos) => {
+
+    do {
+
+        const carta = pedirCarta()
+
+        puntosComputadora = puntosComputadora + valorCarta(carta)
+        puntosHTML[1].innerText = puntosComputadora;
+
+        const imgCarta = document.createElement('img');
+        imgCarta.src = `assets/cartas/${carta}.png`;
+        imgCarta.classList.add('carta');
+
+        divCartasComputadora.append(imgCarta)
+
+        if (puntosMinimos > 21) {
+            break
+        }
+
+    } while ((puntosComputadora < puntosMinimos) && (puntosMinimos <= 21))
+
+}
+
 // eventos
 btnPedir.addEventListener('click', () => {
 
@@ -82,10 +108,12 @@ btnPedir.addEventListener('click', () => {
         // console.warn('lo siento, perdiste')
         textoResultado.textContent = 'Te has pasado! has perdido :p'
         btnPedir.disabled = true
+        turnoComputadora(puntosJugador)
     } else if (puntosJugador === 21) {
         textoResultado.textContent = '21! Has ganado!'
         btnPedir.disabled = true
-
+        turnoComputadora(puntosJugador)
     }
 
 })
+
