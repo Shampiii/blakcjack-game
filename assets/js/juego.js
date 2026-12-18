@@ -14,6 +14,7 @@ let puntosComputadora = 0;
 
 // Referencias del HTML
 const btnPedir = document.querySelector('#btnPedir')
+const btnDetener = document.querySelector('#btnDetener')
 
 const textoResultado = document.querySelector('#textoResultado')
 
@@ -22,7 +23,6 @@ const divCartasComputadora = document.querySelector('#computadora-cartas')
 
 const puntosHTML = document.querySelectorAll('small');
 
-console.log(btnPedir)
 
 // crear y barajear cartas
 const crearDeck = () => {
@@ -108,11 +108,31 @@ btnPedir.addEventListener('click', () => {
         // console.warn('lo siento, perdiste')
         textoResultado.textContent = 'Te has pasado! has perdido :p'
         btnPedir.disabled = true
+        btnDetener.disabled = true
+
         turnoComputadora(puntosJugador)
     } else if (puntosJugador === 21) {
         textoResultado.textContent = '21! Has ganado!'
         btnPedir.disabled = true
-        turnoComputadora(puntosJugador)
+        btnDetener.disabled = true
+
+    }
+
+})
+
+btnDetener.addEventListener('click', () => {
+
+    btnPedir.disabled = true
+    btnDetener.disabled = true
+
+    turnoComputadora(puntosJugador)
+
+    if (puntosJugador === puntosComputadora) {
+        textoResultado.textContent = 'Empate!!!!'
+
+    } else if (puntosComputadora > puntosJugador) {
+        textoResultado.textContent = 'La computadora gana :p'
+
     }
 
 })
