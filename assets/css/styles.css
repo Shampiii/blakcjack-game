@@ -21,6 +21,10 @@ html, body {
     margin-left: -75px;
 }
 
+#textoResultado {
+    height: 10px;
+}
+
 #computadora-cartas, #jugador-cartas{
     height: 250px;
 }

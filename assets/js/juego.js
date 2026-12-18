@@ -15,6 +15,7 @@ let puntosComputadora = 0;
 // Referencias del HTML
 const btnPedir = document.querySelector('#btnPedir')
 
+const textoResultado = document.querySelector('#textoResultado')
 const divCartasJugador = document.querySelector('#jugador-cartas')
 const puntosHTML = document.querySelectorAll('small');
 
@@ -76,5 +77,15 @@ btnPedir.addEventListener('click', () => {
     imgCarta.classList.add('carta');
 
     divCartasJugador.append(imgCarta)
+
+    if (puntosJugador > 21) {
+        // console.warn('lo siento, perdiste')
+        textoResultado.textContent = 'Te has pasado! has perdido :p'
+        btnPedir.disabled = true
+    } else if (puntosJugador === 21) {
+        textoResultado.textContent = '21! Has ganado!'
+        btnPedir.disabled = true
+
+    }
 
 })
