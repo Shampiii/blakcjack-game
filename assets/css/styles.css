@@ -1,17 +1,19 @@
 html, body {
     margin: 0px;
-    background-color: rgb(63, 93, 56);
-    color: white;
+    background-color: rgb(65, 43, 76);
+    color: rgb(231, 198, 255);
+
     
 }
 
 .titulo {
     text-align: center;
-    background-color: black;
-    color: white;
+    background-color: rgb(42, 23, 61);
+    color: rgb(231, 198, 255);
+
     padding: 20px;
     font-size: 25px;
-
+    
 }
 
 .carta {
@@ -19,6 +21,19 @@ html, body {
     width: 150px;
     left: 100px;
     margin-left: -75px;
+}
+
+.puntosJugador{
+    font-size: xx-large;
+}
+
+#nombreJugador {
+    display: inline;
+}
+
+.textoResultado{
+    height: 50px;
+    font-size: xx-large;
 }
 
 #computadora-cartas, #jugador-cartas{
