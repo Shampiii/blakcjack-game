@@ -11,18 +11,23 @@ const especiales = ['A', 'J', 'Q', 'K']
 
 let puntosJugador = 0;
 let puntosComputadora = 0;
+const nombreUsuarioPers = prompt('¿Cómo te llamas?') || 'Jugador 1'
 
 // Referencias del HTML
 const btnPedir = document.querySelector('#btnPedir')
 const btnDetener = document.querySelector('#btnDetener')
+const btnNuevo = document.querySelector('#btnNuevo')
+const nombreJugador = document.querySelector('#nombreJugador')
 
 const textoResultado = document.querySelector('#textoResultado')
+textoResultado.classList.add('textoResultado')
 
 const divCartasJugador = document.querySelector('#jugador-cartas')
 const divCartasComputadora = document.querySelector('#computadora-cartas')
 
 const puntosHTML = document.querySelectorAll('small');
 
+nombreJugador.innerText = nombreUsuarioPers + ' - '
 
 // crear y barajear cartas
 const crearDeck = () => {
@@ -88,6 +93,20 @@ const turnoComputadora = (puntosMinimos) => {
 
     } while ((puntosComputadora < puntosMinimos) && (puntosMinimos <= 21))
 
+
+
+    if (puntosComputadora === puntosMinimos) {
+        textoResultado.textContent = 'Fue un empate :('
+    } else if (puntosMinimos > 21) {
+        textoResultado.textContent = 'La computadora gana :p'
+    } else if (puntosComputadora > 21) {
+        textoResultado.textContent = 'Has ganado!'
+
+    } else if (puntosComputadora <= 21 && puntosComputadora > puntosMinimos) {
+        textoResultado.textContent = 'La computadora gana :p'
+
+    }
+
 }
 
 // eventos
@@ -127,13 +146,26 @@ btnDetener.addEventListener('click', () => {
 
     turnoComputadora(puntosJugador)
 
-    if (puntosJugador === puntosComputadora) {
-        textoResultado.textContent = 'Empate!!!!'
+})
 
-    } else if (puntosComputadora > puntosJugador) {
-        textoResultado.textContent = 'La computadora gana :p'
+btnNuevo.addEventListener('click', () => {
 
-    }
+    deck = []
+    crearDeck()
+
+    puntosJugador = 0;
+    puntosComputadora = 0;
+
+    puntosHTML[0].innerText = 0;
+    puntosHTML[1].innerText = 0;
+
+    divCartasJugador.innerHTML = ''
+    divCartasComputadora.innerHTML = ''
+
+    btnPedir.disabled = false
+    btnDetener.disabled = false
+
+    textoResultado.textContent = ''
 
 })
 
