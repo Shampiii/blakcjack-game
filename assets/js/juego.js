@@ -9,6 +9,7 @@ let deck = [];
 const tipos = ['C', 'D', 'H', 'S']
 const especiales = ['A', 'J', 'Q', 'K']
 
+// crear y barajear cartas
 const crearDeck = () => {
 
     for (let i = 2; i <= 10; i++) {
@@ -37,9 +38,7 @@ const pedirCarta = () => {
     }
 
     //tomar carta de la baraja y que la regrese y que deje de existir en la baraja
-    const carta = deck.pop()
-    console.log(carta)
-    console.log(deck)
+    const carta = deck.shift()
     return carta
 }
 
@@ -47,14 +46,15 @@ const pedirCarta = () => {
 
 const valorCarta = (carta) => {
 
+    // quitas el último carácter
     const valor = carta.substring(0, carta.length - 1);
 
-    if (isNaN(valor)) {
-        console.log('No es un numero')
-    } else {
-        console.log('Es un numero')
-        puntos = valor
-    }
+    return (isNaN(valor)) ?
+        (valor === 'A') ? 11 : 10
+        : valor * 1;
+
 }
 
-valorCarta('KD');
+
+const valor = valorCarta(pedirCarta())
+console.log({ valor })
