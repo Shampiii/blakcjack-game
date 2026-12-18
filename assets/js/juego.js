@@ -43,4 +43,18 @@ const pedirCarta = () => {
     return carta
 }
 
-pedirCarta()
+// pedirCarta()
+
+const valorCarta = (carta) => {
+
+    const valor = carta.substring(0, carta.length - 1);
+
+    if (isNaN(valor)) {
+        console.log('No es un numero')
+    } else {
+        console.log('Es un numero')
+        puntos = valor
+    }
+}
+
+valorCarta('KD');
