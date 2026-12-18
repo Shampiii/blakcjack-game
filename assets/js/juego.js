@@ -9,6 +9,17 @@ let deck = [];
 const tipos = ['C', 'D', 'H', 'S']
 const especiales = ['A', 'J', 'Q', 'K']
 
+let puntosJugador = 0;
+let puntosComputadora = 0;
+
+// Referencias del HTML
+const btnPedir = document.querySelector('#btnPedir')
+
+const divCartasJugador = document.querySelector('#jugador-cartas')
+const puntosHTML = document.querySelectorAll('small');
+
+console.log(btnPedir)
+
 // crear y barajear cartas
 const crearDeck = () => {
 
@@ -24,7 +35,6 @@ const crearDeck = () => {
         }
     }
     deck = _.shuffle(deck)
-    console.log(deck)
     return deck;
 }
 
@@ -37,24 +47,34 @@ const pedirCarta = () => {
         throw "No hay cartas en la baraja"
     }
 
-    //tomar carta de la baraja y que la regrese y que deje de existir en la baraja
+    //tomar carta de la baraja, que la regrese y que deje de existir en la baraja
     const carta = deck.shift()
     return carta
 }
 
 // pedirCarta()
-
 const valorCarta = (carta) => {
 
-    // quitas el último carácter
+    // quitas el último carácter de la carta
     const valor = carta.substring(0, carta.length - 1);
 
     return (isNaN(valor)) ?
         (valor === 'A') ? 11 : 10
         : valor * 1;
-
 }
 
+// eventos
+btnPedir.addEventListener('click', () => {
 
-const valor = valorCarta(pedirCarta())
-console.log({ valor })
+    const carta = pedirCarta()
+
+    puntosJugador = puntosJugador + valorCarta(carta)
+    puntosHTML[0].innerText = puntosJugador;
+
+    const imgCarta = document.createElement('img');
+    imgCarta.src = `assets/cartas/${carta}.png`;
+    imgCarta.classList.add('carta');
+
+    divCartasJugador.append(imgCarta)
+
+})
